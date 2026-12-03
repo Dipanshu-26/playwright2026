@@ -1,61 +1,100 @@
-// Built-in locators.
-// -------------------
+// // Built-in locators.
+// // -------------------
 
-// page.getByRole() to locate by explicit and implicit accessibility attributes. 
+// // page.getByRole() to locate by explicit and implicit accessibility attributes. 
 
-// page.getByText() to locate by text content.
+// // page.getByText() to locate by text content.
 
-// page.getByLabel() to locate a form control by associated label's text.
+// // page.getByLabel() to locate a form control by associated label's text.
 
-// page.getByPlaceholder() to locate an input by placeholder.
+// // page.getByPlaceholder() to locate an input by placeholder.
 
-// page.getByAltText() to locate an element, usually image, by its text alternative.
+// // page.getByAltText() to locate an element, usually image, by its text alternative.
 
-// page.getByTitle() to locate an element by its title attribute.
+// // page.getByTitle() to locate an element by its title attribute.
 
-// page.getByTestId() to locate an element based on its data-testid attribute.
+// // page.getByTestId() to locate an element based on its data-testid attribute.
 
-import {test,expect} from "@playwright/test"
-import path from "node:path"
+// import {test,expect} from "@playwright/test"
+// import path from "node:path"
 
-test.only("verify built in locators in playwright",async({page})=>{
-    await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
+// test.only("verify built in locators in playwright",async({page})=>{
+//     await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
 
-    await page.getByPlaceholder('Username').fill('Admin')
-    await page.getByPlaceholder('Password').fill('admin123')
+//     await page.getByPlaceholder('Username').fill('Admin')
+//     await page.getByPlaceholder('Password').fill('admin123')
 
-    await page.getByRole('button', {type : "submit"} ).click()
+//     await page.getByRole('button', {type : "submit"} ).click()
 
-    await expect(page.getByTitle('Help')).toBeVisible()
+//     await expect(page.getByTitle('Help')).toBeVisible()
 
     
-    await expect(page.getByText('Quick Launch')).toBeVisible()
+//     await expect(page.getByText('Quick Launch')).toBeVisible()
 
-    await page.waitForTimeout(3000)
+//     await page.waitForTimeout(3000)
 
-})
+// })
 
-test("verify built in locators in playwright get by title",async({page})=>{
-    await page.goto('https://playwright.dev/')
-    await page.getByTitle('Switch between dark and light mode (currently dark mode)').click()
+// test("verify built in locators in playwright get by title",async({page})=>{
+//     await page.goto('https://playwright.dev/')
+//     await page.getByTitle('Switch between dark and light mode (currently dark mode)').click()
 
-    await page.waitForTimeout(3000)
+//     await page.waitForTimeout(3000)
 
-})
+// })
 
-test("verify built in locators in playwright get by label",async({page})=>{
-    await page.goto('https://playwright.dev/')
-    await page.getByLabel('Search (Ctrl+K)').click()
+// test("verify built in locators in playwright get by label",async({page})=>{
+//     await page.goto('https://playwright.dev/')
+//     await page.getByLabel('Search (Ctrl+K)').click()
 
-    await page.waitForTimeout(3000)
+//     await page.waitForTimeout(3000)
 
-})
+// })
 
+// //-----------------------------------------------------------------------------------------------------------------------
+
+// test.only('verify assertions in playwright',async({page})=>{
+//     await page.goto('https://demo.nopcommerce.com/register')
+
+//     //toHaveURL()
+//     await expect(page).toHaveURL('https://demo.nopcommerce.com/register')
+// })
 //-----------------------------------------------------------------------------------------------------------------------
 
-test.only('verify assertions in playwright',async({page})=>{
-    await page.goto('https://demo.nopcommerce.com/register')
+const { expect, test } = require('@playwright/test')
 
-    //toHaveURL()
-    await expect(page).toHaveURL('https://demo.nopcommerce.com/register')
+test('handle network call-getComment with page.on method', async ({ page }) => {
+    await page.goto('https://example.cypress.io/commands/network-requests')
+
+    //to handle network call/intercept call
+    page.on('request', req => {
+        console.log('Get Request-------------')
+        console.log(`Method : ${req.method()}`)
+        console.log(`URL : ${req.url()}`)
+        console.log(`postDta/payload : ${req.postData()}`)
+    })
+
+    page.on('response', async res => {
+        console.log('Get Response-------------')
+        console.log(`status : ${res.status()}`)
+        try {
+            const contentType = res.headers()['content-type']
+
+            if (contentType && contentType.includes('application/json')) {
+                const data = await res.json()
+                console.log('Resonse Body JSON : ', data)
+            }
+            else {
+                const data = awaitres.text()
+                console.log('Response Body Text : ', data)
+            }
+        }
+        catch (err) {
+            console.log('Error found', err)
+        }
+    })
+
+    await page.click('text=Get Comment')
+    await expect(page.locator('.network-comment')).toContainText('laudantium enim quasi')
+
 })

@@ -3,7 +3,7 @@
 import {test , expect} from "@playwright/test"
 
 import userData from "../payload/dataFor29.json";
-import { myClass } from "../pages/pageFor29";
+import { myClass } from "../pages/pageFor29-30";
 
 test('verify pom page structure in playwright', async ({ page }) => {
     const hp = new myClass(page)
