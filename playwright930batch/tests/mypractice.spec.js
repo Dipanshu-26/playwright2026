@@ -16,7 +16,7 @@
 // // page.getByTestId() to locate an element based on its data-testid attribute.
 
 // import {test,expect} from "@playwright/test"
-// import path from "node:path"
+
 
 // test.only("verify built in locators in playwright",async({page})=>{
 //     await page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
@@ -61,40 +61,106 @@
 // })
 //-----------------------------------------------------------------------------------------------------------------------
 
-const { expect, test } = require('@playwright/test')
+// const { expect, test } = require('@playwright/test')
 
-test('handle network call-getComment with page.on method', async ({ page }) => {
-    await page.goto('https://example.cypress.io/commands/network-requests')
+// test('handle network call-getComment with page.on method', async ({ page }) => {
+//     await page.goto('https://example.cypress.io/commands/network-requests')
 
-    //to handle network call/intercept call
-    page.on('request', req => {
-        console.log('Get Request-------------')
-        console.log(`Method : ${req.method()}`)
-        console.log(`URL : ${req.url()}`)
-        console.log(`postDta/payload : ${req.postData()}`)
+//     //to handle network call/intercept call
+//     page.on('request', req => {
+//         console.log('Get Request-------------')
+//         console.log(`Method : ${req.method()}`)
+//         console.log(`URL : ${req.url()}`)
+//         console.log(`postDta/payload : ${req.postData()}`)
+//     })
+
+//     page.on('response', async res => {
+//         console.log('Get Response-------------')
+//         console.log(`status : ${res.status()}`)
+//         try {
+//             const contentType = res.headers()['content-type']
+
+//             if (contentType && contentType.includes('application/json')) {
+//                 const data = await res.json()
+//                 console.log('Resonse Body JSON : ', data)
+//             }
+//             else {
+//                 const data = awaitres.text()
+//                 console.log('Response Body Text : ', data)
+//             }
+//         }
+//         catch (err) {
+//             console.log('Error found', err)
+//         }
+//     })
+
+//     await page.click('text=Get Comment')
+//     await expect(page.locator('.network-comment')).toContainText('laudantium enim quasi')
+
+// })
+//-----------------------------------------------------------------------------------------------------------------------
+import { test, expect } from "@playwright/test";
+import data from "../payload/goRestData"
+import updateData from "../payload/goRestUpdate"
+
+console.log(data)
+for(let i=0;i<data.length;i++){
+    console.log("---------------------------------------------------------------------------")
+test(`API testing E2E request - ${i + 1}`, async ({ request }) => {
+    // const postPayload = {"name":"Dipanshu", "gender":"male", "email":`dipanshu${Date.now()}@gmail.com`, "status":"active"}
+    // const putPlayload ={"name":"dipanshu chawde ", "email":`dipanshuC${Date.now()}@gmail.com`, "status":"active"}
+    const Auth_Headers = {
+        "Authorization": "Bearer 2e5d6a76c6c9f78db8669486a0bc356d8c5acaa7a0adac87796e8eaef1619f8e",
+        "Content-Type":"application/json"
+    }
+    //post method-----------------
+    let newUserid;
+    const createResponse  = await request.post('https://gorest.co.in/public/v2/users',{
+        data : data[i],
+        headers : Auth_Headers
+    })
+    const createRes = await createResponse.json()
+    await expect(createRes.name).toBe(data[i].name)
+    await expect(createResponse.status()).toBe(201)
+    await expect(createResponse.statusText()).toBe('Created')
+    console.log('Create new user response -----------',createRes)
+    newUserid= createRes.id
+   console.log(newUserid)
+    //put method------------------------
+    const putResponse = await request.put(`https://gorest.co.in/public/v2/users/${newUserid}`, {
+        data : updateData[i],
+        headers : Auth_Headers
     })
 
-    page.on('response', async res => {
-        console.log('Get Response-------------')
-        console.log(`status : ${res.status()}`)
-        try {
-            const contentType = res.headers()['content-type']
+    const putRes = await putResponse.json()
+    console.log('Update user response -----------',putRes)
+    await expect(putRes.name).toBe(updateData[i].name)
+    await expect(putResponse.status()).toBe(200)
+    await expect(putResponse.statusText()).toBe('OK')
 
-            if (contentType && contentType.includes('application/json')) {
-                const data = await res.json()
-                console.log('Resonse Body JSON : ', data)
-            }
-            else {
-                const data = awaitres.text()
-                console.log('Response Body Text : ', data)
-            }
-        }
-        catch (err) {
-            console.log('Error found', err)
-        }
+    //list user --------------------------
+
+    const getResponse = await request.get("https://gorest.co.in/public/v2/users",{
+        headers : Auth_Headers
     })
 
-    await page.click('text=Get Comment')
-    await expect(page.locator('.network-comment')).toContainText('laudantium enim quasi')
+    const getRes = await getResponse.json()
+    console.log('List user response -----------',getRes)
+    
+    await expect(getResponse.status()).toBe(200)
+    await expect(getResponse.statusText()).toBe('OK')
 
-})
+    //delete user ------------------------------
+
+    const deleteResponse = await request.delete(`https://gorest.co.in/public/v2/users/${newUserid}`, {
+        headers : Auth_Headers
+    })
+
+    // const deleteRes = await deleteResponse.json()
+    console.log('Update user response -----------',deleteResponse)
+    
+    await expect(deleteResponse.status()).toBe(204)
+    await expect(deleteResponse.statusText()).toBe("No Content")
+
+ })
+}
