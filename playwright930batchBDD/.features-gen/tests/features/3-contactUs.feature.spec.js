@@ -1,0 +1,47 @@
+// Generated from: tests\features\3-contactUs.feature
+import { test } from "playwright-bdd";
+
+test.describe('Verify contact us page', () => {
+
+  test.describe('SC004-Verify contact us page for valid login', () => {
+
+    test('Example #1', async ({ Given, When, Then, And, page }) => { 
+      await Given('I navigate to contact us page', null, { page }); 
+      await When('I enter the information from examples ravi,sen,ravi@gmail.com and "i am learning javascript"', null, { page }); 
+      await Then('I login click on submit button', null, { page }); 
+      await And('I verify for validation message', null, { page }); 
+    });
+
+    test('Example #2', async ({ Given, When, Then, And, page }) => { 
+      await Given('I navigate to contact us page', null, { page }); 
+      await When('I enter the information from examples abc,abcabc,abc@gmail.com and "i am learning postman"', null, { page }); 
+      await Then('I login click on submit button', null, { page }); 
+      await And('I verify for validation message', null, { page }); 
+    });
+
+    test('Example #3', async ({ Given, When, Then, And, page }) => { 
+      await Given('I navigate to contact us page', null, { page }); 
+      await When('I enter the information from examples xyz,xyzxyz,xyz@gmail.com and "i am learning cypress"', null, { page }); 
+      await Then('I login click on submit button', null, { page }); 
+      await And('I verify for validation message', null, { page }); 
+    });
+
+  });
+
+});
+
+// == technical section ==
+
+test.use({
+  $test: [({}, use) => use(test), { scope: 'test', box: true }],
+  $uri: [({}, use) => use('tests\\features\\3-contactUs.feature'), { scope: 'test', box: true }],
+  $bddFileData: [({}, use) => use(bddFileData), { scope: "test", box: true }],
+});
+
+const bddFileData = [ // bdd-data-start
+  {"pwTestLine":8,"pickleLine":29,"tags":[],"steps":[{"pwStepLine":9,"gherkinStepLine":23,"keywordType":"Context","textWithKeyword":"Given I navigate to contact us page","stepMatchArguments":[]},{"pwStepLine":10,"gherkinStepLine":24,"keywordType":"Action","textWithKeyword":"When I enter the information from examples ravi,sen,ravi@gmail.com and \"i am learning javascript\"","stepMatchArguments":[{"group":{"start":38,"value":"ravi"},"parameterTypeName":"word"},{"group":{"start":43,"value":"sen"},"parameterTypeName":"word"},{"group":{"start":47,"value":"ravi@gmail.com"},"parameterTypeName":"word"},{"group":{"start":66,"value":"\"i am learning javascript\"","children":[{"start":67,"value":"i am learning javascript","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":11,"gherkinStepLine":25,"keywordType":"Outcome","textWithKeyword":"Then I login click on submit button","stepMatchArguments":[]},{"pwStepLine":12,"gherkinStepLine":26,"keywordType":"Outcome","textWithKeyword":"And I verify for validation message","stepMatchArguments":[]}]},
+  {"pwTestLine":15,"pickleLine":30,"tags":[],"steps":[{"pwStepLine":16,"gherkinStepLine":23,"keywordType":"Context","textWithKeyword":"Given I navigate to contact us page","stepMatchArguments":[]},{"pwStepLine":17,"gherkinStepLine":24,"keywordType":"Action","textWithKeyword":"When I enter the information from examples abc,abcabc,abc@gmail.com and \"i am learning postman\"","stepMatchArguments":[{"group":{"start":38,"value":"abc"},"parameterTypeName":"word"},{"group":{"start":42,"value":"abcabc"},"parameterTypeName":"word"},{"group":{"start":49,"value":"abc@gmail.com"},"parameterTypeName":"word"},{"group":{"start":67,"value":"\"i am learning postman\"","children":[{"start":68,"value":"i am learning postman","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":18,"gherkinStepLine":25,"keywordType":"Outcome","textWithKeyword":"Then I login click on submit button","stepMatchArguments":[]},{"pwStepLine":19,"gherkinStepLine":26,"keywordType":"Outcome","textWithKeyword":"And I verify for validation message","stepMatchArguments":[]}]},
+  {"pwTestLine":22,"pickleLine":31,"tags":[],"steps":[{"pwStepLine":23,"gherkinStepLine":23,"keywordType":"Context","textWithKeyword":"Given I navigate to contact us page","stepMatchArguments":[]},{"pwStepLine":24,"gherkinStepLine":24,"keywordType":"Action","textWithKeyword":"When I enter the information from examples xyz,xyzxyz,xyz@gmail.com and \"i am learning cypress\"","stepMatchArguments":[{"group":{"start":38,"value":"xyz"},"parameterTypeName":"word"},{"group":{"start":42,"value":"xyzxyz"},"parameterTypeName":"word"},{"group":{"start":49,"value":"xyz@gmail.com"},"parameterTypeName":"word"},{"group":{"start":67,"value":"\"i am learning cypress\"","children":[{"start":68,"value":"i am learning cypress","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":25,"gherkinStepLine":25,"keywordType":"Outcome","textWithKeyword":"Then I login click on submit button","stepMatchArguments":[]},{"pwStepLine":26,"gherkinStepLine":26,"keywordType":"Outcome","textWithKeyword":"And I verify for validation message","stepMatchArguments":[]}]},
+]; // bdd-data-end
+
+// Source hash: fcd795db
